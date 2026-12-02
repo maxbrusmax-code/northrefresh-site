@@ -31,7 +31,22 @@ const sizes = [{width:1440,height:1000},{width:1366,height:768},{width:1024,heig
    if(size.width===1440||size.width===390)await page.screenshot({path:`${out}/${path==='/'?'home':path.split('/')[1]}-${size.width}.png`,fullPage:true});
   }
  }
- for(const url of links){await page.goto(url);const anchor=new URL(url).hash;if(anchor)assert.ok(await page.locator(anchor).count(),`Missing anchor ${url}`)}
+ for(const url of links){
+  if(new URL(url).pathname.endsWith('.pdf')){
+   const pdf=await page.request.get(url);
+   assert.equal(pdf.status(),200);
+   assert.match(pdf.headers()['content-type'],/application\/pdf/);
+   assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-');
+   continue;
+  }
+  await page.goto(url);const anchor=new URL(url).hash;if(anchor)assert.ok(await page.locator(anchor).count(),`Missing anchor ${url}`);
+ }
+ await page.goto(base+'/');
+ assert.deepEqual((await page.locator('.team-prices dd').allTextContents()).map(s=>s.replace(/\s+/g,' ')),['1,44 млн ₽','1,80 млн ₽','1,92 млн ₽']);
+ assert.ok(await page.locator('.one-day-offer').isVisible());
+ assert.match(await page.locator('.home-budget .section-lead').innerText(),/30 дней/);
+ await page.goto(base+'/programma/#roadmap');
+ assert.equal(await page.locator('#roadmap a[download]').count(),1);
  for(const path of ['/404/', '/404.html']) {
   await page.goto(base+path);
   assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex,follow');

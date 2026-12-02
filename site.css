@@ -53,3 +53,17 @@ body{font-size:16px;line-height:1.65}.section{padding:80px 0}.section-topless{pa
 .participant-price .price-unit{margin-top:10px;font-size:16px;font-weight:500}
 @media(max-width:680px){.participant-price{font-size:36px}}
 @media(max-width:360px){.participant-price{font-size:32px}}
+
+/* Commercial update: budget for the full team and example deliverable. */
+.team-prices{margin:18px 0 20px;font-variant-numeric:lining-nums tabular-nums}
+.team-prices div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:13px 0;border-top:1px solid var(--line)}
+.team-prices div:last-child{border-bottom:1px solid var(--line)}
+.team-prices dt{font-size:14px;color:var(--muted)}
+.team-prices dd{margin:0;font-size:clamp(17px,2.4vw,25px);font-weight:750;color:var(--ink);white-space:nowrap}
+.budget-card .sample-link{margin:17px 0 0}
+.one-day-offer{display:flex;align-items:center;justify-content:space-between;gap:22px 40px;margin-top:30px;padding:24px 0 0;border-top:1px solid var(--line)}
+.one-day-offer .eyebrow{margin-bottom:8px}
+.one-day-offer h3{margin:0 0 8px}
+.one-day-offer p:not(.eyebrow){max-width:740px;margin:0;color:var(--muted)}
+.one-day-offer .text-link{flex-shrink:0;white-space:normal}
+@media(max-width:680px){.one-day-offer{flex-direction:column;align-items:flex-start;margin-top:24px}.team-prices div{column-gap:8px}}
